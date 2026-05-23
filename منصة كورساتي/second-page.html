@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استكشف الدورات - منصة كورساتي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .explore-hero {
+            min-height: 100vh;
+            padding: 120px 30px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .explore-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top right, rgba(108, 99, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom left, rgba(0, 210, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .explore-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .explore-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .explore-header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .explore-header p {
+            font-size: 20px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .course-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(108, 99, 255, 0.15);
+        }
+
+        .course-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .badge-free {
+            background: linear-gradient(135deg, #00D2FF, #3A7BD5);
+        }
+
+        .badge-paid {
+            background: linear-gradient(135deg, #FF6584, #FFD93D);
+        }
+
+        .badge-popular {
+            background: linear-gradient(135deg, #6C63FF, #8B83FF);
+        }
+
+        .course-content {
+            padding: 24px;
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .course-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid rgba(108, 99, 255, 0.1);
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructor-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .instructor-name {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .course-price {
+            font-size: 18px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .course-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .course-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .course-stat i {
+            color: var(--primary-light);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .explore-header h1 {
+                font-size: 32px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="navbar-container">
+            <div class="navbar-logo" onclick="window.location.href='index.html'">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">منصة كورساتي</span>
+            </div>
+
+            <ul class="navbar-links">
+                <li><a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    الصفحة الرئيسية
+                </a></li>
+                <li><a href="#" class="nav-link active">
+                    <i class="fas fa-book-open"></i>
+                    الدورات
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <i class="fas fa-brain"></i>
+                    المهارات
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <i class="fas fa-crown"></i>
+                    الاشتراكات
+                </a></li>
+            </ul>
+
+            <div class="navbar-action">
+                <a href="index.html" class="cta-button">
+                    <span>الرئيسية</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="mobile-link">
+                <i class="fas fa-home"></i>
+                الصفحة الرئيسية
+            </a></li>
+            <li><a href="#" class="mobile-link active">
+                <i class="fas fa-book-open"></i>
+                الدورات
+            </a></li>
+            <li><a href="#" class="mobile-link">
+                <i class="fas fa-brain"></i>
+                المهارات
+            </a></li>
+            <li><a href="#" class="mobile-link">
+                <i class="fas fa-crown"></i>
+                الاشتراكات
+            </a></li>
+            <li><a href="index.html" class="mobile-cta">
+                <span>الرئيسية</span>
+                <i class="fas fa-arrow-left"></i>
+            </a></li>
+        </ul>
+    </div>
+
+    <!-- Explore Section -->
+    <section class="explore-hero">
+        <div class="explore-container">
+            <div class="explore-header">
+                <h1>استكشف <span class="gradient-text">الدورات التعليمية</span></h1>
+                <p>اختر من بين مئات الدورات المتنوعة في مختلف المجالات وابدأ رحلتك التعليمية اليوم</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop" alt="برمجة">
+                        <span class="course-badge badge-popular">الأكثر طلباً</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">برمجة</span>
+                        <h3 class="course-title">تطوير تطبيقات الويب الشامل</h3>
+                        <p class="course-desc">تعلم بناء تطبيقات ويب متكاملة من الصفر باستخدام أحدث التقنيات</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 42 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 2,500 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">أحمد محمد</span>
+                            </div>
+                            <span class="course-price">199 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="تصميم">
+                        <span class="course-badge badge-free">مجاني</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">تصميم</span>
+                        <h3 class="course-title">أساسيات تصميم UI/UX</h3>
+                        <p class="course-desc">ادخل عالم تصميم واجهات المستخدم وتجربة المستخدم باحترافية</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 28 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 1,800 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">سارة علي</span>
+                            </div>
+                            <span class="course-price">مجاني</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="تسويق">
+                        <span class="course-badge badge-paid">مدفوع</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">تسويق رقمي</span>
+                        <h3 class="course-title">التسويق الرقمي المتقدم</h3>
+                        <p class="course-desc">استراتيجيات التسويق الرقمي من البداية للاحتراف مع تطبيقات عملية</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 35 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 3,200 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">خالد حسن</span>
+                            </div>
+                            <span class="course-price">149 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop" alt="ذكاء اصطناعي">
+                        <span class="course-badge badge-popular">الأكثر طلباً</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">ذكاء اصطناعي</span>
+                        <h3 class="course-title">تعلم الذكاء الاصطناعي و Python</h3>
+                        <p class="course-desc">ابدأ رحلتك في عالم الذكاء الاصطناعي وتعلم الآلة من الصفر</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 50 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 4,100 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">محمد عبدالله</span>
+                            </div>
+                            <span class="course-price">249 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop" alt="إدارة">
+                        <span class="course-badge badge-free">مجاني</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">إدارة أعمال</span>
+                        <h3 class="course-title">إدارة المشاريع الاحترافية</h3>
+                        <p class="course-desc">تعلم أساسيات إدارة المشاريع واحصل على شهادة معتمدة</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 20 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 1,500 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">نورة سعد</span>
+                            </div>
+                            <span class="course-price">مجاني</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="تطوير">
+                        <span class="course-badge badge-paid">مدفوع</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">تطوير تطبيقات</span>
+                        <h3 class="course-title">تطوير تطبيقات الجوال بـ Flutter</h3>
+                        <p class="course-desc">أنشئ تطبيقات iOS و Android في نفس الوقت مع Flutter و Dart</p>
+                        <div class="course-stats">
+                            <span class="course-stat"><i class="fas fa-clock"></i> 38 ساعة</span>
+                            <span class="course-stat"><i class="fas fa-users"></i> 2,800 طالب</span>
+                            <span class="course-stat"><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="course-meta">
+                            <div class="course-instructor">
+                                <div class="instructor-avatar"><i class="fas fa-user"></i></div>
+                                <span class="instructor-name">عبدالرحمن يوسف</span>
+                            </div>
+                            <span class="course-price">179 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

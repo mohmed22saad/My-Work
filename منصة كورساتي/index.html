@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة كورساتي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <div class="navbar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">منصة كورساتي</span>
+            </div>
+
+            <!-- Nav Links -->
+            <ul class="navbar-links">
+                <li><a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    الصفحة الرئيسية
+                </a></li>
+                <li><a href="#courses" class="nav-link">
+                    <i class="fas fa-book-open"></i>
+                    الدورات
+                </a></li>
+                <li><a href="#skills" class="nav-link">
+                    <i class="fas fa-brain"></i>
+                    المهارات
+                </a></li>
+                <li><a href="#subscriptions" class="nav-link">
+                    <i class="fas fa-crown"></i>
+                    الاشتراكات
+                </a></li>
+            </ul>
+
+            <!-- CTA Button -->
+            <div class="navbar-action">
+                <a href="second-page.html" class="cta-button">
+                    <span>ابدأ الآن</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="mobile-link active">
+                <i class="fas fa-home"></i>
+                الصفحة الرئيسية
+            </a></li>
+            <li><a href="#courses" class="mobile-link">
+                <i class="fas fa-book-open"></i>
+                الدورات
+            </a></li>
+            <li><a href="#skills" class="mobile-link">
+                <i class="fas fa-brain"></i>
+                المهارات
+            </a></li>
+            <li><a href="#subscriptions" class="mobile-link">
+                <i class="fas fa-crown"></i>
+                الاشتراكات
+            </a></li>
+            <li><a href="second-page.html" class="mobile-cta">
+                <span>ابدأ الآن</span>
+                <i class="fas fa-arrow-left"></i>
+            </a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                تعلّم بلا حدود
+                <span class="gradient-text">مع منصة كورساتي</span>
+            </h1>
+            <p class="hero-subtitle">
+                اكتشف عالماً من المعرفة مع أفضل الدورات التعليمية في البرمجة والتصميم والتسويق والمزيد
+            </p>
+            <div class="hero-buttons">
+                <a href="second-page.html" class="hero-btn primary-btn">
+                    <i class="fas fa-rocket"></i>
+                    استكشف الدورات
+                </a>
+                <a href="#subscriptions" class="hero-btn secondary-btn">
+                    <i class="fas fa-play-circle"></i>
+                    شاهد الفيديو التعريفي
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">+500</span>
+                    <span class="stat-label">دورة تعليمية</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">+10K</span>
+                    <span class="stat-label">طالب مسجل</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">+50</span>
+                    <span class="stat-label">مدرب محترف</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Active link on click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
